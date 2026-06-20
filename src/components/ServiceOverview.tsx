@@ -547,7 +547,7 @@ export default function ServiceOverview({ onSelectService }: Props) {
   };
 
   return (
-    <section id="services-overview" style={{ position: 'relative', background: '#080B14', padding: '128px 0', overflow: 'hidden' }}>
+    <section id="services" style={{ position: 'relative', background: '#080B14', padding: '128px 0', overflow: 'hidden' }}>
       <NebulaLayer />
 
       <div style={{ position: 'relative', zIndex: 2, maxWidth: 1280, margin: '0 auto', padding: '0 48px' }} className="px-6 lg:px-12">
