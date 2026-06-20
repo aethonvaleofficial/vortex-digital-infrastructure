@@ -21,18 +21,30 @@ export default function Navbar() {
 
   const handleNav = (href: string) => {
     setMenuOpen(false);
-    document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
+
+    const targetId = href.replace(/^#\/?/, '');
+    const target = document.getElementById(targetId);
+
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+
+    console.warn(`Navigation target not found: ${targetId}`);
   };
 
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled ? 'bg-[#060d1a]/95 backdrop-blur-md shadow-lg shadow-black/20 border-b border-white/5' : 'bg-transparent'
+        scrolled
+          ? 'bg-[#060d1a]/95 backdrop-blur-md shadow-lg shadow-black/20 border-b border-white/5'
+          : 'bg-transparent'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 md:h-18">
           <button
+            type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             className="flex items-center gap-2 group"
           >
@@ -48,8 +60,9 @@ export default function Navbar() {
             {navLinks.map((link) => (
               <button
                 key={link.href}
+                type="button"
                 onClick={() => handleNav(link.href)}
-                className="text-slate-300 hover:text-white text-sm font-medium transition-colors"
+                className="text-slate-300 hover:text-white text-sm font-medium transition-colors cursor-pointer"
               >
                 {link.label}
               </button>
@@ -58,6 +71,7 @@ export default function Navbar() {
 
           <div className="hidden md:flex items-center">
             <button
+              type="button"
               onClick={() => handleNav('#project-form')}
               className="btn-primary text-sm py-2.5"
             >
@@ -66,6 +80,7 @@ export default function Navbar() {
           </div>
 
           <button
+            type="button"
             onClick={() => setMenuOpen(!menuOpen)}
             className="md:hidden text-white p-2"
             aria-label="Toggle menu"
@@ -81,13 +96,15 @@ export default function Navbar() {
             {navLinks.map((link) => (
               <button
                 key={link.href}
+                type="button"
                 onClick={() => handleNav(link.href)}
-                className="block w-full text-left text-slate-200 hover:text-white font-medium py-2 transition-colors"
+                className="block w-full text-left text-slate-200 hover:text-white font-medium py-2 transition-colors cursor-pointer"
               >
                 {link.label}
               </button>
             ))}
             <button
+              type="button"
               onClick={() => handleNav('#project-form')}
               className="btn-primary w-full justify-center mt-4"
             >

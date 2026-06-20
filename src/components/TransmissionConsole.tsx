@@ -137,10 +137,11 @@ export default function TransmissionConsole({ preSelectedService, preFilledBrief
           budget: form.budget,
           timeline: form.timeline,
           details: form.details,
+          message: form.details,
           source: 'VORTEX OS',
           website: window.location.href,
           submittedAt: new Date().toISOString(),
-          _subject: `New VORTEX Build Request — ${form.service}`,
+          _subject: `New VORTEX Build Request - ${form.service}`,
           _replyto: form.email,
         }),
       });
@@ -149,7 +150,7 @@ export default function TransmissionConsole({ preSelectedService, preFilledBrief
       if (!res.ok) throw new Error(data?.error || 'Submission failed');
       setSubmitted(true);
     } catch {
-      setError('TRANSMISSION FAILED — Check your connection and retry.');
+      setError('TRANSMISSION FAILED - Check your connection and retry.');
     } finally {
       setLoading(false);
     }
@@ -223,12 +224,65 @@ export default function TransmissionConsole({ preSelectedService, preFilledBrief
                 }}>
                   <CheckCircle size={28} color="#00E5FF" />
                 </div>
-                <h3 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: 24, fontWeight: 700, color: '#E8EDF5', marginBottom: 12 }}>
-                  REQUEST RECEIVED
-                </h3>
-                <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 15, color: '#A8B2C8', lineHeight: 1.7, maxWidth: 400, margin: '0 auto' }}>
-                  We've received your request and will get back to you within 24 hours.
-                </p>
+             <h3
+  style={{
+    fontFamily: "'Space Grotesk', sans-serif",
+    fontSize: 22,
+    fontWeight: 700,
+    color: '#E8EDF5',
+    margin: '24px 0 14px',
+    textAlign: 'center',
+  }}
+>
+  REQUEST RECEIVED
+</h3>
+
+<p
+  style={{
+    fontFamily: "'Inter', sans-serif",
+    fontSize: 15,
+    color: '#A8B2C8',
+    lineHeight: 1.7,
+    maxWidth: 420,
+    margin: '0 auto',
+    textAlign: 'center',
+  }}
+>
+  We've received your request and will get back to you
+  <br />
+  within 24 hours.
+</p>
+
+<div
+  style={{
+    display: 'flex',
+    justifyContent: 'center',
+    marginTop: 32,
+  }}
+>
+  <button
+    type="button"
+    onClick={() => {
+      setSubmitted(false);
+      setForm({ ...INITIAL });
+    }}
+    style={{
+      borderRadius: 12,
+      border: '1px solid rgba(34, 211, 238, 0.45)',
+      background: 'rgba(34, 211, 238, 0.06)',
+      padding: '14px 26px',
+      fontFamily: "'Inter', sans-serif",
+      fontSize: 13,
+      fontWeight: 800,
+      letterSpacing: '0.14em',
+      color: '#CFFAFE',
+      cursor: 'pointer',
+      transition: 'all 0.3s ease',
+    }}
+  >
+    SEND ANOTHER REQUEST
+  </button>
+</div>
               </motion.div>
             </div>
           ) : (
