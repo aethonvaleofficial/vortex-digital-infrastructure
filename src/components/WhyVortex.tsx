@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { Smartphone, Target, Sparkles, Zap, MapPin, Users } from 'lucide-react';
 import NebulaLayer from './NebulaLayer';
+import TiltCard from './TiltCard';
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -83,33 +84,33 @@ export default function WhyVortex() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-30px' }}
                 transition={{ duration: 0.6, ease: EASE, delay: i * 0.08 }}
-                style={{
-                  background: 'rgba(255,255,255,0.02)',
-                  border: '1px solid rgba(255,255,255,0.06)',
-                  borderRadius: 12,
-                  padding: 20,
-                  transition: 'all 0.3s ease',
-                }}
-                whileHover={{
-                  borderColor: `rgba(${feature.glow},0.2)`,
-                  y: -4,
-                }}
               >
-                <div style={{
-                  width: 40, height: 40, borderRadius: 10,
-                  background: `rgba(${feature.glow},0.1)`,
-                  border: `1px solid rgba(${feature.glow},0.15)`,
-                  display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  marginBottom: 12,
-                }}>
-                  <feature.icon size={18} color={`rgba(${feature.glow},0.9)`} />
-                </div>
-                <h4 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: 15, fontWeight: 600, color: '#E8EDF5', marginBottom: 8 }}>
-                  {feature.title}
-                </h4>
-                <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 13, color: '#A8B2C8', lineHeight: 1.5 }}>
-                  {feature.description}
-                </p>
+                <TiltCard
+                  glowColor={`rgba(${feature.glow},0.08)`}
+                  style={{
+                    background: 'rgba(255,255,255,0.02)',
+                    border: '1px solid rgba(255,255,255,0.06)',
+                    borderRadius: 12,
+                    padding: 20,
+                    height: '100%',
+                  }}
+                >
+                  <div style={{
+                    width: 40, height: 40, borderRadius: 10,
+                    background: `rgba(${feature.glow},0.1)`,
+                    border: `1px solid rgba(${feature.glow},0.15)`,
+                    display: 'flex', alignItems: 'center', justifyContent: 'center',
+                    marginBottom: 12,
+                  }}>
+                    <feature.icon size={18} color={`rgba(${feature.glow},0.9)`} />
+                  </div>
+                  <h4 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: 15, fontWeight: 600, color: '#E8EDF5', marginBottom: 8 }}>
+                    {feature.title}
+                  </h4>
+                  <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 13, color: '#A8B2C8', lineHeight: 1.5 }}>
+                    {feature.description}
+                  </p>
+                </TiltCard>
               </motion.div>
             ))}
           </div>

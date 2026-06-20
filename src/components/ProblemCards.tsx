@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { Globe, Instagram, Mail, MapPin, MessageCircle, Layers } from 'lucide-react';
 import NebulaLayer from './NebulaLayer';
+import TiltCard from './TiltCard';
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -72,34 +73,34 @@ export default function ProblemCards() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-40px' }}
               transition={{ duration: 0.7, ease: EASE, delay: i * 0.08 }}
-              style={{
-                background: 'rgba(255,255,255,0.03)',
-                border: '1px solid rgba(255,255,255,0.07)',
-                borderRadius: 16,
-                padding: '28px 24px',
-                transition: 'all 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
-              }}
-              whileHover={{
-                y: -6,
-                borderColor: `rgba(${problem.glow},0.25)`,
-                boxShadow: `0 20px 40px rgba(0,0,0,0.3), 0 0 30px rgba(${problem.glow},0.1)`,
-              }}
             >
-              <div style={{
-                width: 48, height: 48, borderRadius: 12,
-                background: `rgba(${problem.glow},0.1)`,
-                border: `1px solid rgba(${problem.glow},0.2)`,
-                display: 'flex', alignItems: 'center', justifyContent: 'center',
-                marginBottom: 16,
-              }}>
-                <problem.icon size={22} color={`rgba(${problem.glow},0.9)`} />
-              </div>
-              <h3 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: 18, fontWeight: 600, color: '#E8EDF5', marginBottom: 10 }}>
-                {problem.title}
-              </h3>
-              <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 14, color: '#A8B2C8', lineHeight: 1.6 }}>
-                {problem.description}
-              </p>
+              <TiltCard
+                glowColor={`rgba(${problem.glow},0.10)`}
+                style={{
+                  background: 'rgba(255,255,255,0.03)',
+                  border: '1px solid rgba(255,255,255,0.07)',
+                  borderRadius: 16,
+                  padding: '28px 24px',
+                  transition: 'border-color 0.4s ease, box-shadow 0.4s ease',
+                  height: '100%',
+                }}
+              >
+                <div style={{
+                  width: 48, height: 48, borderRadius: 12,
+                  background: `rgba(${problem.glow},0.1)`,
+                  border: `1px solid rgba(${problem.glow},0.2)`,
+                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+                  marginBottom: 16,
+                }}>
+                  <problem.icon size={22} color={`rgba(${problem.glow},0.9)`} />
+                </div>
+                <h3 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: 18, fontWeight: 600, color: '#E8EDF5', marginBottom: 10 }}>
+                  {problem.title}
+                </h3>
+                <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 14, color: '#A8B2C8', lineHeight: 1.6 }}>
+                  {problem.description}
+                </p>
+              </TiltCard>
             </motion.div>
           ))}
         </div>

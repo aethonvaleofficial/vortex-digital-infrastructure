@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { Check, Star } from 'lucide-react';
 import NebulaLayer from './NebulaLayer';
+import TiltCard from './TiltCard';
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -103,109 +104,110 @@ export default function Pricing({ onSelectService }: Props) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-40px' }}
               transition={{ duration: 0.7, ease: EASE, delay: i * 0.1 }}
-              style={{
-                position: 'relative',
-                background: plan.highlight ? `rgba(${plan.glow},0.08)` : 'rgba(255,255,255,0.03)',
-                border: `1px solid ${plan.highlight ? `rgba(${plan.glow},0.35)` : 'rgba(255,255,255,0.08)'}`,
-                borderRadius: 20,
-                padding: '32px 28px',
-                display: 'flex',
-                flexDirection: 'column',
-                transition: 'all 0.4s ease',
-              }}
-              whileHover={{
-                y: -8,
-                boxShadow: `0 20px 60px rgba(0,0,0,0.4), 0 0 40px rgba(${plan.glow},0.15)`,
-              }}
             >
-              {plan.badge && (
-                <div
-                  style={{
-                    position: 'absolute',
-                    top: -14,
-                    left: '50%',
-                    transform: 'translateX(-50%)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: 6,
-                    padding: '6px 16px',
-                    borderRadius: 20,
-                    background: `rgba(${plan.glow},0.2)`,
-                    border: `1px solid rgba(${plan.glow},0.4)`,
-                    fontFamily: "'JetBrains Mono', monospace",
-                    fontSize: 10,
-                    fontWeight: 600,
-                    letterSpacing: '0.08em',
-                    color: '#E8EDF5',
-                  }}
-                >
-                  <Star size={12} style={{ color: `rgba(${plan.glow},1)` }} />
-                  {plan.badge}
-                </div>
-              )}
-
-              <div style={{ marginBottom: 24 }}>
-                <p style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 10, color: 'rgba(168,178,200,0.6)', letterSpacing: '0.1em', marginBottom: 8 }}>
-                  {plan.label}
-                </p>
-                <h3 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: 22, fontWeight: 700, color: '#E8EDF5', marginBottom: 12 }}>
-                  {plan.name}
-                </h3>
-                <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 14, color: '#A8B2C8', lineHeight: 1.6 }}>
-                  {plan.description}
-                </p>
-              </div>
-
-              <div style={{ marginBottom: 28 }}>
-                <div style={{ display: 'flex', alignItems: 'baseline', gap: 8 }}>
-                  <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: 28, fontWeight: 800, color: '#E8EDF5' }}>
-                    {plan.price}
-                  </span>
-                </div>
-                <p style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 10, color: 'rgba(168,178,200,0.5)', marginTop: 4 }}>
-                  {plan.subtext}
-                </p>
-              </div>
-
-              <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 28px 0', flex: 1, display: 'flex', flexDirection: 'column', gap: 12 }}>
-                {plan.features.map((item) => (
-                  <li key={item} style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }}>
-                    <div style={{ width: 18, height: 18, borderRadius: '50%', background: `rgba(${plan.glow},0.1)`, border: `1px solid rgba(${plan.glow},0.2)`, display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: 2, flexShrink: 0 }}>
-                      <Check size={10} style={{ color: `rgba(${plan.glow},1)` }} />
-                    </div>
-                    <span style={{ fontFamily: "'Inter', sans-serif", fontSize: 13, color: '#A8B2C8', lineHeight: 1.4 }}>
-                      {item}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-
-              <motion.button
-                onClick={() => {
-                  onSelectService(plan.serviceId, plan.brief);
-                  document.getElementById('project-form')?.scrollIntoView({ behavior: 'smooth' });
-                }}
+              <TiltCard
+                glowColor={`rgba(${plan.glow},0.12)`}
                 style={{
-                  width: '100%',
-                  padding: '14px 24px',
-                  borderRadius: 10,
-                  background: `linear-gradient(135deg, rgba(${plan.glow},0.2) 0%, rgba(${plan.glow},0.08) 100%)`,
-                  border: `1px solid rgba(${plan.glow},0.35)`,
-                  fontFamily: "'Inter', sans-serif",
-                  fontSize: 14,
-                  fontWeight: 600,
-                  letterSpacing: '0.04em',
-                  color: '#E8EDF5',
-                  cursor: 'pointer',
-                  transition: 'all 0.3s ease',
-                }}
-                whileHover={{
-                  boxShadow: `0 0 30px rgba(${plan.glow},0.3)`,
-                  background: `linear-gradient(135deg, rgba(${plan.glow},0.25) 0%, rgba(${plan.glow},0.12) 100%)`,
+                  position: 'relative',
+                  background: plan.highlight ? `rgba(${plan.glow},0.08)` : 'rgba(255,255,255,0.03)',
+                  border: `1px solid ${plan.highlight ? `rgba(${plan.glow},0.35)` : 'rgba(255,255,255,0.08)'}`,
+                  borderRadius: 20,
+                  padding: '32px 28px',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  height: '100%',
                 }}
               >
-                {plan.cta}
-              </motion.button>
+                {plan.badge && (
+                  <div
+                    style={{
+                      position: 'absolute',
+                      top: -14,
+                      left: '50%',
+                      transform: 'translateX(-50%)',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: 6,
+                      padding: '6px 16px',
+                      borderRadius: 20,
+                      background: `rgba(${plan.glow},0.2)`,
+                      border: `1px solid rgba(${plan.glow},0.4)`,
+                      fontFamily: "'JetBrains Mono', monospace",
+                      fontSize: 10,
+                      fontWeight: 600,
+                      letterSpacing: '0.08em',
+                      color: '#E8EDF5',
+                      zIndex: 3,
+                    }}
+                  >
+                    <Star size={12} style={{ color: `rgba(${plan.glow},1)` }} />
+                    {plan.badge}
+                  </div>
+                )}
+
+                <div style={{ marginBottom: 24 }}>
+                  <p style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 10, color: 'rgba(168,178,200,0.6)', letterSpacing: '0.1em', marginBottom: 8 }}>
+                    {plan.label}
+                  </p>
+                  <h3 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: 22, fontWeight: 700, color: '#E8EDF5', marginBottom: 12 }}>
+                    {plan.name}
+                  </h3>
+                  <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 14, color: '#A8B2C8', lineHeight: 1.6 }}>
+                    {plan.description}
+                  </p>
+                </div>
+
+                <div style={{ marginBottom: 28 }}>
+                  <div style={{ display: 'flex', alignItems: 'baseline', gap: 8 }}>
+                    <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: 28, fontWeight: 800, color: '#E8EDF5' }}>
+                      {plan.price}
+                    </span>
+                  </div>
+                  <p style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 10, color: 'rgba(168,178,200,0.5)', marginTop: 4 }}>
+                    {plan.subtext}
+                  </p>
+                </div>
+
+                <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 28px 0', flex: 1, display: 'flex', flexDirection: 'column', gap: 12 }}>
+                  {plan.features.map((item) => (
+                    <li key={item} style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }}>
+                      <div style={{ width: 18, height: 18, borderRadius: '50%', background: `rgba(${plan.glow},0.1)`, border: `1px solid rgba(${plan.glow},0.2)`, display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: 2, flexShrink: 0 }}>
+                        <Check size={10} style={{ color: `rgba(${plan.glow},1)` }} />
+                      </div>
+                      <span style={{ fontFamily: "'Inter', sans-serif", fontSize: 13, color: '#A8B2C8', lineHeight: 1.4 }}>
+                        {item}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+
+                <motion.button
+                  onClick={() => {
+                    onSelectService(plan.serviceId, plan.brief);
+                    document.getElementById('project-form')?.scrollIntoView({ behavior: 'smooth' });
+                  }}
+                  style={{
+                    width: '100%',
+                    padding: '14px 24px',
+                    borderRadius: 10,
+                    background: `linear-gradient(135deg, rgba(${plan.glow},0.2) 0%, rgba(${plan.glow},0.08) 100%)`,
+                    border: `1px solid rgba(${plan.glow},0.35)`,
+                    fontFamily: "'Inter', sans-serif",
+                    fontSize: 14,
+                    fontWeight: 600,
+                    letterSpacing: '0.04em',
+                    color: '#E8EDF5',
+                    cursor: 'pointer',
+                    transition: 'all 0.3s ease',
+                  }}
+                  whileHover={{
+                    boxShadow: `0 0 30px rgba(${plan.glow},0.3)`,
+                    background: `linear-gradient(135deg, rgba(${plan.glow},0.25) 0%, rgba(${plan.glow},0.12) 100%)`,
+                  }}
+                >
+                  {plan.cta}
+                </motion.button>
+              </TiltCard>
             </motion.div>
           ))}
         </div>

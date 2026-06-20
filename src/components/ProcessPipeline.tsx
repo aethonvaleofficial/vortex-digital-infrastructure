@@ -1,6 +1,7 @@
 import { motion, useInView } from 'framer-motion';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import NebulaLayer from './NebulaLayer';
+import TiltCard from './TiltCard';
 import { useRef } from 'react';
 
 const EASE = [0.16, 1, 0.3, 1] as const;
@@ -68,7 +69,6 @@ export default function ProcessPipeline() {
                 viewport={{ once: true, margin: '-40px' }}
                 transition={{ duration: 0.7, ease: EASE, delay: i * 0.15 }}
                 style={{
-                  textAlign: 'center',
                   position: 'relative',
                 }}
               >
@@ -83,32 +83,44 @@ export default function ProcessPipeline() {
                       height: 1,
                       background: 'linear-gradient(90deg, rgba(0,229,255,0.3), transparent)',
                       transform: 'translateX(50%)',
+                      zIndex: 3,
                     }}
                     className="hidden lg:block"
                   />
                 )}
-                <motion.div
+                <TiltCard
+                  glowColor="rgba(0, 229, 255, 0.08)"
                   style={{
-                    width: 80, height: 80, borderRadius: '50%',
-                    background: isActive ? 'rgba(0,229,255,0.1)' : 'rgba(255,255,255,0.03)',
-                    border: `1px solid ${isActive ? 'rgba(0,229,255,0.4)' : 'rgba(255,255,255,0.08)'}`,
-                    display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    margin: '0 auto 24px',
-                    fontFamily: "'JetBrains Mono', monospace",
-                    fontSize: 18,
-                    fontWeight: 600,
-                    color: isActive ? '#00E5FF' : 'rgba(168,178,200,0.4)',
-                    transition: 'all 0.6s ease',
+                    textAlign: 'center',
+                    background: 'rgba(255,255,255,0.02)',
+                    border: '1px solid rgba(255,255,255,0.06)',
+                    borderRadius: 16,
+                    padding: '28px 20px',
                   }}
                 >
-                  {step.number}
-                </motion.div>
-                <h3 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: 18, fontWeight: 600, color: '#E8EDF5', marginBottom: 12 }}>
-                  {step.title}
-                </h3>
-                <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 14, color: '#A8B2C8', lineHeight: 1.6 }}>
-                  {step.description}
-                </p>
+                  <motion.div
+                    style={{
+                      width: 80, height: 80, borderRadius: '50%',
+                      background: isActive ? 'rgba(0,229,255,0.1)' : 'rgba(255,255,255,0.03)',
+                      border: `1px solid ${isActive ? 'rgba(0,229,255,0.4)' : 'rgba(255,255,255,0.08)'}`,
+                      display: 'flex', alignItems: 'center', justifyContent: 'center',
+                      margin: '0 auto 24px',
+                      fontFamily: "'JetBrains Mono', monospace",
+                      fontSize: 18,
+                      fontWeight: 600,
+                      color: isActive ? '#00E5FF' : 'rgba(168,178,200,0.4)',
+                      transition: 'all 0.6s ease',
+                    }}
+                  >
+                    {step.number}
+                  </motion.div>
+                  <h3 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: 18, fontWeight: 600, color: '#E8EDF5', marginBottom: 12 }}>
+                    {step.title}
+                  </h3>
+                  <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 14, color: '#A8B2C8', lineHeight: 1.6 }}>
+                    {step.description}
+                  </p>
+                </TiltCard>
               </motion.div>
             );
           })}

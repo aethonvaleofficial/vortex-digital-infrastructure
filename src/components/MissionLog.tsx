@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import NebulaLayer from './NebulaLayer';
+import TiltCard from './TiltCard';
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -101,71 +102,70 @@ export default function MissionLog() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-40px' }}
               transition={{ duration: 0.7, ease: EASE, delay: i * 0.1 }}
-              style={{
-                background: 'rgba(255,255,255,0.03)',
-                border: '1px solid rgba(255,255,255,0.07)',
-                borderRadius: 16, overflow: 'hidden',
-                cursor: 'pointer',
-                transition: 'all 0.4s ease',
-              }}
-              whileHover={{
-                y: -6,
-                borderColor: `rgba(${project.statusColor},0.25)`,
-                boxShadow: `0 20px 40px rgba(0,0,0,0.3), 0 0 30px rgba(${project.statusColor},0.1)`,
-              }}
             >
-              <div style={{ position: 'relative', paddingTop: '56.25%', overflow: 'hidden' }}>
-                <img
-                  src={project.image}
-                  alt={project.name}
-                  style={{
-                    position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover',
-                    filter: 'brightness(0.6)',
-                    transition: 'transform 0.5s ease',
-                  }}
-                />
-                <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(5,5,9,0.9) 0%, transparent 60%)' }} />
-                <div style={{
-                  position: 'absolute', top: 12, left: 12,
-                  fontFamily: "'JetBrains Mono', monospace", fontSize: 9, letterSpacing: '0.1em',
-                  color: `rgba(${project.statusColor},0.9)`,
-                  background: `rgba(${project.statusColor},0.08)`,
-                  border: `1px solid rgba(${project.statusColor},0.2)`,
-                  borderRadius: 6, padding: '4px 8px',
-                }}>
-                  {project.status}
+              <TiltCard
+                glowColor={`rgba(${project.statusColor},0.10)`}
+                style={{
+                  background: 'rgba(255,255,255,0.03)',
+                  border: '1px solid rgba(255,255,255,0.07)',
+                  borderRadius: 16, overflow: 'hidden',
+                  cursor: 'pointer',
+                  height: '100%',
+                }}
+              >
+                <div style={{ position: 'relative', paddingTop: '56.25%', overflow: 'hidden' }}>
+                  <img
+                    src={project.image}
+                    alt={project.name}
+                    style={{
+                      position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover',
+                      filter: 'brightness(0.6)',
+                      transition: 'transform 0.5s ease',
+                    }}
+                  />
+                  <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(5,5,9,0.9) 0%, transparent 60%)' }} />
+                  <div style={{
+                    position: 'absolute', top: 12, left: 12,
+                    fontFamily: "'JetBrains Mono', monospace", fontSize: 9, letterSpacing: '0.1em',
+                    color: `rgba(${project.statusColor},0.9)`,
+                    background: `rgba(${project.statusColor},0.08)`,
+                    border: `1px solid rgba(${project.statusColor},0.2)`,
+                    borderRadius: 6, padding: '4px 8px',
+                  }}>
+                    {project.status}
+                  </div>
+                  <div style={{
+                    position: 'absolute', top: 12, right: 12,
+                    fontFamily: "'JetBrains Mono', monospace", fontSize: 9, letterSpacing: '0.08em',
+                    color: '#A8B2C8',
+                    background: 'rgba(0,0,0,0.5)',
+                    borderRadius: 6, padding: '4px 8px',
+                  }}>
+                    {project.category}
+                  </div>
                 </div>
-                <div style={{
-                  position: 'absolute', top: 12, right: 12,
-                  fontFamily: "'JetBrains Mono', monospace", fontSize: 9, letterSpacing: '0.08em',
-                  color: '#A8B2C8',
-                  background: 'rgba(0,0,0,0.5)',
-                  borderRadius: 6, padding: '4px 8px',
-                }}>
-                  {project.category}
+                <div style={{ padding: '20px 22px' }}>
+                  <h3 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: 18, fontWeight: 600, color: '#E8EDF5', marginBottom: 8 }}>
+                    {project.name}
+                  </h3>
+                  <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 13, color: '#A8B2C8', marginBottom: 12 }}>
+                    {project.description}
+                  </p>
+                  <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                    {project.tags.map((tag) => (
+                      <span key={tag} style={{
+                        fontFamily: "'JetBrains Mono', monospace", fontSize: 10,
+                        color: `rgba(${project.statusColor},0.7)`, letterSpacing: '0.05em',
+                        background: `rgba(${project.statusColor},0.06)`,
+                        borderRadius: 4, padding: '3px 8px',
+                        border: `1px solid rgba(${project.statusColor},0.12)`,
+                      }}>
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-              </div>
-              <div style={{ padding: '20px 22px' }}>
-                <h3 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: 18, fontWeight: 600, color: '#E8EDF5', marginBottom: 8 }}>
-                  {project.name}
-                </h3>
-                <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 13, color: '#A8B2C8', marginBottom: 12 }}>
-                  {project.description}
-                </p>
-                <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-                  {project.tags.map((tag) => (
-                    <span key={tag} style={{
-                      fontFamily: "'JetBrains Mono', monospace", fontSize: 10,
-                      color: `rgba(${project.statusColor},0.7)`, letterSpacing: '0.05em',
-                      background: `rgba(${project.statusColor},0.06)`,
-                      borderRadius: 4, padding: '3px 8px',
-                      border: `1px solid rgba(${project.statusColor},0.12)`,
-                    }}>
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
+              </TiltCard>
             </motion.div>
           ))}
         </div>
@@ -191,41 +191,42 @@ export default function MissionLog() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-30px' }}
               transition={{ duration: 0.6, ease: EASE, delay: i * 0.08 }}
-              style={{
-                background: 'rgba(255,255,255,0.02)',
-                border: '1px solid rgba(255,255,255,0.06)',
-                borderRadius: 12, overflow: 'hidden',
-                transition: 'all 0.3s ease',
-              }}
-              whileHover={{
-                borderColor: `rgba(${project.statusColor},0.2)`,
-              }}
             >
-              <div style={{ position: 'relative', paddingTop: '50%', overflow: 'hidden' }}>
-                <img
-                  src={project.image}
-                  alt={project.name}
-                  style={{
-                    position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover',
-                    filter: 'brightness(0.5)',
-                  }}
-                />
-                <div style={{
-                  position: 'absolute', top: 10, left: 10,
-                  fontFamily: "'JetBrains Mono', monospace", fontSize: 8, letterSpacing: '0.1em',
-                  color: `rgba(${project.statusColor},0.9)`,
-                }}>
-                  {project.status}
+              <TiltCard
+                glowColor={`rgba(${project.statusColor},0.08)`}
+                style={{
+                  background: 'rgba(255,255,255,0.02)',
+                  border: '1px solid rgba(255,255,255,0.06)',
+                  borderRadius: 12, overflow: 'hidden',
+                  height: '100%',
+                }}
+              >
+                <div style={{ position: 'relative', paddingTop: '50%', overflow: 'hidden' }}>
+                  <img
+                    src={project.image}
+                    alt={project.name}
+                    style={{
+                      position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover',
+                      filter: 'brightness(0.5)',
+                    }}
+                  />
+                  <div style={{
+                    position: 'absolute', top: 10, left: 10,
+                    fontFamily: "'JetBrains Mono', monospace", fontSize: 8, letterSpacing: '0.1em',
+                    color: `rgba(${project.statusColor},0.9)`,
+                  }}>
+                    {project.status}
+                  </div>
                 </div>
-              </div>
-              <div style={{ padding: '14px 16px' }}>
-                <h4 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: 14, fontWeight: 600, color: '#E8EDF5', marginBottom: 4 }}>
-                  {project.name}
-                </h4>
-                <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 11, color: '#A8B2C8' }}>
-                  {project.description}
-                </p>
-              </div>
+                <div style={{ padding: '14px 16px' }}>
+                  <h4 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: 14, fontWeight: 600, color: '#E8EDF5', marginBottom: 4 }}>
+                    {project.name}
+                  </h4>
+                  <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 11, color: '#A8B2C8' }}>
+                    {project.description}
+                  </p>
+                </div>
+              </TiltCard>
             </motion.div>
           ))}
 

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
 import NebulaLayer from './NebulaLayer';
+import TiltCard from './TiltCard';
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -66,63 +67,66 @@ export default function FAQ() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-30px' }}
               transition={{ duration: 0.6, ease: EASE, delay: i * 0.08 }}
-              style={{
-                background: 'rgba(255,255,255,0.03)',
-                border: '1px solid rgba(255,255,255,0.07)',
-                borderRadius: 12,
-                overflow: 'hidden',
-                transition: 'border-color 0.3s ease',
-              }}
             >
-              <button
-                onClick={() => setOpen(open === i ? null : i)}
+              <TiltCard
+                glowColor="rgba(139, 92, 246, 0.06)"
                 style={{
-                  width: '100%',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  padding: '20px 24px',
-                  textAlign: 'left',
-                  gap: 16,
-                  cursor: 'pointer',
-                  background: 'transparent',
-                  border: 'none',
+                  background: 'rgba(255,255,255,0.03)',
+                  border: '1px solid rgba(255,255,255,0.07)',
+                  borderRadius: 12,
+                  overflow: 'hidden',
                 }}
               >
-                <span style={{ fontFamily: "'Inter', sans-serif", fontSize: 15, fontWeight: 500, color: '#E8EDF5' }}>
-                  {faq.q}
-                </span>
-                <motion.div
-                  animate={{ rotate: open === i ? 180 : 0 }}
-                  transition={{ duration: 0.3, ease: EASE }}
-                  style={{ flexShrink: 0 }}
+                <button
+                  onClick={() => setOpen(open === i ? null : i)}
+                  style={{
+                    width: '100%',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    padding: '20px 24px',
+                    textAlign: 'left',
+                    gap: 16,
+                    cursor: 'pointer',
+                    background: 'transparent',
+                    border: 'none',
+                  }}
                 >
-                  <ChevronDown size={20} color={open === i ? '#00E5FF' : '#A8B2C8'} />
-                </motion.div>
-              </button>
-              <AnimatePresence>
-                {open === i && (
+                  <span style={{ fontFamily: "'Inter', sans-serif", fontSize: 15, fontWeight: 500, color: '#E8EDF5' }}>
+                    {faq.q}
+                  </span>
                   <motion.div
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: 'auto', opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
+                    animate={{ rotate: open === i ? 180 : 0 }}
                     transition={{ duration: 0.3, ease: EASE }}
-                    style={{ overflow: 'hidden' }}
+                    style={{ flexShrink: 0 }}
                   >
-                    <div style={{ padding: '0 24px 20px', borderTop: '1px solid rgba(255,255,255,0.06)' }}>
-                      <p style={{
-                        fontFamily: "'Inter', sans-serif",
-                        fontSize: 14,
-                        color: '#A8B2C8',
-                        lineHeight: 1.7,
-                        marginTop: 16,
-                      }}>
-                        {faq.a}
-                      </p>
-                    </div>
+                    <ChevronDown size={20} color={open === i ? '#00E5FF' : '#A8B2C8'} />
                   </motion.div>
-                )}
-              </AnimatePresence>
+                </button>
+                <AnimatePresence>
+                  {open === i && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.3, ease: EASE }}
+                      style={{ overflow: 'hidden' }}
+                    >
+                      <div style={{ padding: '0 24px 20px', borderTop: '1px solid rgba(255,255,255,0.06)' }}>
+                        <p style={{
+                          fontFamily: "'Inter', sans-serif",
+                          fontSize: 14,
+                          color: '#A8B2C8',
+                          lineHeight: 1.7,
+                          marginTop: 16,
+                        }}>
+                          {faq.a}
+                        </p>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </TiltCard>
             </motion.div>
           ))}
         </div>

@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Globe, Palette, Sparkles, Mail, MapPin, Command, X, Check, ArrowRight } from 'lucide-react';
 import NebulaLayer from './NebulaLayer';
+import TiltCard from './TiltCard';
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -575,67 +576,66 @@ export default function ServiceOverview({ onSelectService }: Props) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-40px' }}
                 transition={{ duration: 0.7, ease: EASE, delay: i * 0.08 }}
-                style={{
-                  background: service.highlight ? `rgba(${service.glow},0.08)` : 'rgba(255,255,255,0.03)',
-                  border: `1px solid ${service.highlight ? `rgba(${service.glow},0.3)` : 'rgba(255,255,255,0.07)'}`,
-                  borderRadius: 16,
-                  padding: '28px 24px',
-                  transition: 'all 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
-                  cursor: 'pointer',
-                }}
-                whileHover={{
-                  y: -6,
-                  borderColor: `rgba(${service.glow},0.4)`,
-                  boxShadow: `0 20px 40px rgba(0,0,0,0.3), 0 0 30px rgba(${service.glow},0.15)`,
-                }}
-                onClick={() => openWorkspace(service.id)}
               >
-                <div style={{
-                  width: 48, height: 48, borderRadius: 12,
-                  background: `rgba(${service.glow},0.15)`,
-                  border: `1px solid rgba(${service.glow},0.25)`,
-                  display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  marginBottom: 16,
-                }}>
-                  <Icon size={24} color={`rgba(${service.glow},1)`} />
-                </div>
-                <h3 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: 20, fontWeight: 700, color: '#E8EDF5', marginBottom: 4 }}>
-                  {service.name}
-                </h3>
-                <p style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 11, color: `rgba(${service.glow},0.8)`, letterSpacing: '0.08em', marginBottom: 16 }}>
-                  {service.tagline}
-                </p>
-                <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 20px 0', display: 'flex', flexDirection: 'column', gap: 8 }}>
-                  {service.points.map((point) => (
-                    <li key={point} style={{ display: 'flex', alignItems: 'flex-start', gap: 10, fontFamily: "'Inter', sans-serif", fontSize: 13, color: '#A8B2C8' }}>
-                      <span style={{ width: 4, height: 4, borderRadius: '50%', background: `rgba(${service.glow},0.6)`, marginTop: 6, flexShrink: 0 }} />
-                      {point}
-                    </li>
-                  ))}
-                </ul>
-                <motion.button
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    openWorkspace(service.id);
-                  }}
+                <TiltCard
+                  glowColor={`rgba(${service.glow},0.12)`}
                   style={{
-                    width: '100%',
-                    padding: '12px 20px',
-                    borderRadius: 8,
-                    background: `linear-gradient(135deg, rgba(${service.glow},0.15) 0%, rgba(${service.glow},0.05) 100%)`,
-                    border: `1px solid rgba(${service.glow},0.25)`,
-                    fontFamily: "'Inter', sans-serif",
-                    fontSize: 12,
-                    fontWeight: 600,
-                    letterSpacing: '0.08em',
-                    color: '#E8EDF5',
+                    background: service.highlight ? `rgba(${service.glow},0.08)` : 'rgba(255,255,255,0.03)',
+                    border: `1px solid ${service.highlight ? `rgba(${service.glow},0.3)` : 'rgba(255,255,255,0.07)'}`,
+                    borderRadius: 16,
+                    padding: '28px 24px',
                     cursor: 'pointer',
-                    transition: 'all 0.3s ease',
+                    height: '100%',
                   }}
-                  whileHover={{ boxShadow: `0 0 20px rgba(${service.glow},0.3)` }}
+                  onClick={() => openWorkspace(service.id)}
                 >
-                  {service.highlight ? 'OPEN COMMAND WORKSPACE' : 'OPEN WORKSPACE'}
-                </motion.button>
+                  <div style={{
+                    width: 48, height: 48, borderRadius: 12,
+                    background: `rgba(${service.glow},0.15)`,
+                    border: `1px solid rgba(${service.glow},0.25)`,
+                    display: 'flex', alignItems: 'center', justifyContent: 'center',
+                    marginBottom: 16,
+                  }}>
+                    <Icon size={24} color={`rgba(${service.glow},1)`} />
+                  </div>
+                  <h3 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: 20, fontWeight: 700, color: '#E8EDF5', marginBottom: 4 }}>
+                    {service.name}
+                  </h3>
+                  <p style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 11, color: `rgba(${service.glow},0.8)`, letterSpacing: '0.08em', marginBottom: 16 }}>
+                    {service.tagline}
+                  </p>
+                  <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 20px 0', display: 'flex', flexDirection: 'column', gap: 8 }}>
+                    {service.points.map((point) => (
+                      <li key={point} style={{ display: 'flex', alignItems: 'flex-start', gap: 10, fontFamily: "'Inter', sans-serif", fontSize: 13, color: '#A8B2C8' }}>
+                        <span style={{ width: 4, height: 4, borderRadius: '50%', background: `rgba(${service.glow},0.6)`, marginTop: 6, flexShrink: 0 }} />
+                        {point}
+                      </li>
+                    ))}
+                  </ul>
+                  <motion.button
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      openWorkspace(service.id);
+                    }}
+                    style={{
+                      width: '100%',
+                      padding: '12px 20px',
+                      borderRadius: 8,
+                      background: `linear-gradient(135deg, rgba(${service.glow},0.15) 0%, rgba(${service.glow},0.05) 100%)`,
+                      border: `1px solid rgba(${service.glow},0.25)`,
+                      fontFamily: "'Inter', sans-serif",
+                      fontSize: 12,
+                      fontWeight: 600,
+                      letterSpacing: '0.08em',
+                      color: '#E8EDF5',
+                      cursor: 'pointer',
+                      transition: 'all 0.3s ease',
+                    }}
+                    whileHover={{ boxShadow: `0 0 20px rgba(${service.glow},0.3)` }}
+                  >
+                    {service.highlight ? 'OPEN COMMAND WORKSPACE' : 'OPEN WORKSPACE'}
+                  </motion.button>
+                </TiltCard>
               </motion.div>
             );
           })}
